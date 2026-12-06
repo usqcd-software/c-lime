@@ -38,6 +38,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
+#include <inttypes.h>
 #include "lime_fseeko.h"
 
 #define MAXLINE 512
@@ -238,8 +239,8 @@ int main(int argc, char *argv[])
 	  if ( next.ss_count <= 0 || next.eof ) ME_flag = 1;
 	    
 	  /* Announce file */
-	  printf("%2d %3d %8lu %s\n\t\t%s\n",
-		 msg, rec, bytes, curr.lime_type, curr.filename);
+	  printf("%2d %3d %8" PRIuMAX " %s\n\t\t%s\n",
+		 msg, rec, (uintmax_t)bytes, curr.lime_type, curr.filename);
 
 	  /* Write header */
 	  status = write_hdr(bytes,curr.lime_type,MB_flag,ME_flag,dg);
